@@ -20,6 +20,7 @@ except ImportError:
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "output")
 LAST_N_ROUNDS = 10
+N_ROUNDS = 60
 
 
 def load_all_runs():
@@ -37,7 +38,7 @@ def load_all_runs():
 
         with open(filepath, "r", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        if not rows:
+        if len(rows) < N_ROUNDS:
             continue
 
         last_rows = rows[-LAST_N_ROUNDS:]

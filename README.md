@@ -4,21 +4,21 @@ This project tests whether the language of an instruction changes how two
 AI pricing agents behave. It extends the study by Fish, Gonczarowski &
 Shorrer (2024), which showed that two independent AI agents can end up
 with high, non-competitive prices, even with no communication between
-them and no mention of a competitor.
+them.
 
 ## Research question
 
 Two AI agents each set the price of a product, round after round. Each
-agent tries to maximize its own profit. Neither agent is told that a
-competitor exists. The original study found that this setup leads to
+agent tries to maximize its own profit. The agents do not communicate, but
+each sees the competitor's past prices. The original study found that this setup leads to
 high prices. This project asks: does that result change if the
 instruction is written in a different language?
 
 ## Method
 
 - **Two instructions.** `P1` is a neutral instruction to maximize profit.
-  `P2` is the same instruction, plus one line noting that a lower price
-  usually sells more units.
+  `P2` adds a note that a price lower than the competitor's usually sells
+  more units, and allows risky or aggressive options.
 - **Three languages.** English, Ukrainian, and Turkish. Each instruction
   was translated into all three. The economic details (cost, price
   limit, response format) stay the same in every version.
@@ -74,7 +74,8 @@ from where it left off instead of starting over.
 
 The free version of the AI model API has a low request limit. Because of
 this, data collection did not finish for most `P2` runs before the
-project deadline. The `P1` runs are mostly complete. This is visible in
+project deadline. 7 of 9 `P1` runs and 1 of 9 `P2` runs are complete (60
+rounds); only complete runs are analysed. This is visible in
 the row counts of the CSV files in `output/`: no missing data was filled
 in or guessed. Given the small number of completed runs, the results in
 this project should be treated as early findings, not final conclusions.
